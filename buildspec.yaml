@@ -5,18 +5,17 @@ phases:
     runtime-versions:
       nodejs: 20
     commands:
-      - echo Installing NPM dependencies...
       - npm install
   build:
     commands:
-      - echo Building React app...
       - npm run build
   post_build:
     commands:
-      - echo Preparing artifacts for deployment...
-      - cp -r build/* .
-      - chmod +x scripts/restart_nginx.sh
+      - cp appspec.yml build/
+      - cp -r scripts build/
+      - chmod +x build/scripts/restart_nginx.sh
 
 artifacts:
+  base-directory: build
   files:
     - '**/*'
